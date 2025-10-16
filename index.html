@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Quest 2025</title>
+    <style>
+        body {
+            font-family: 'Cinzel Decorative', 'IM Fell English', serif;
+            background: url('background.jpg') no-repeat center center/cover;
+            color: #fff4d9;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            /* ⭐︎ 修正: 画面の高さ全体を使い、コンテンツを垂直方向に配置する */
+            min-height: 100vh; /* 画面の高さいっぱいに広げる */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 10px;
+            padding-bottom: 30px;
+            /* ⭐︎ 修正: スクロールが必要な場合のみ許可する */
+            overflow-y: auto; 
+        }
+
+        h1 {
+            margin-top: 20vh;
+            font-size: 2.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px #000;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px gold, 0 0 20px orange; }
+            to { text-shadow: 0 0 25px yellow, 0 0 50px orange; }
+        }
+
+        button {
+            background: linear-gradient(to bottom, #7a4b00, #3e2900);
+            border: 2px solid #d4a017;
+            color: #fff4d9;
+            font-size: 1.2rem;
+            padding: 10px 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: auto; 
+            min-width: 150px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 12px gold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #nadesuBtn.hidden {
+            display: none !important;
+            pointer-events: none !important;
+        }
+
+        /* ⭐︎ メインコンテンツエリアのサイズ調整 (共通) */
+        #tutorial, #quest-detail {
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff8dc;
+            padding: 20px;
+            border-radius: 15px;
+            width: 85%;
+            max-width: 500px;
+            margin: 20px auto;
+            box-shadow: 0 0 15px #000;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        #tutorial h2 {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 4px #000;
+            margin-top: 0;
+        }
+
+        #tutorial p {
+            font-size: 1.4rem;
+            text-shadow: 1px 1px 4px #000;
+            margin: 12px 0;
+        }
+
+        #nadesuBtn {
+            display: block;
+            margin: 16px auto;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 350ms ease, transform 350ms ease;
+            z-index: 20;
+            pointer-events: none;
+        }
+        #nadesuBtn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ⭐︎ クエストリスト全体のコンテナ (画面いっぱいに広げる) */
+        #quest-list {
+            padding-top: 80px;
+            margin-bottom: 40px;
+            width: 95%; /* 95%に設定 */
+            max-width: 500px; /* 大画面の制限 */
+            margin: 20px auto; /* 垂直方向のマージンを調整 */
+        }
+
+        .quest-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #000;
+            z-index: 100;
+            box-sizing: border-box;
+        }
+
+        .quest-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: #ffe082;
+            text-shadow: 0 0 5px #000;
+        }
+
+        .bp-display {
+            font-size: 1.2rem;
+            color: #ffd700;
+            text-shadow: 1px 1px 3px #000;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            min-width: 90px;
+            padding-right: 10px; /* ⭐︎ 10px に減らし、BP表示を右端に寄せる */
+            box-sizing: border-box;
+        }
+
+        .bp-display span {
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            font-weight: normal;
+            display: inline-block;
+            min-width: 24px;
+            text-align: left;
+        }
+
+        /* クエストリストの実際の黒枠部分 (幅は親から継承し、中身の余白を調整) */
+        .quest-list {
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff8dc;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #000;
+            width: 100%; /* 親の95%幅をフルに使う */
+            margin: 0 auto;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        /* クエスト一覧アイテムのスタイル */
+        .quest-list .quest {
+            margin: 10px 0;
+            padding: 10px;
+            border-bottom: 1px solid #c4a86b;
+        }
+
+        /* クエスト内容画面 */
+        #quest-detail {
+            padding: 40px 20px 100px; 
+            box-sizing: border-box;
+            min-height: 50vh;
+            /* ⭐︎ リストと統一するため width: 95% は #tutorial, #quest-detail の共通ルールで処理 */
+        }
+        
+        #quest-detail h3 {
+            font-size: 1.6rem;
+            border-bottom: 2px solid #d4a017;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            color: #ffe082;
+            text-shadow: 0 0 5px #000;
+        }
+
+        #quest-detail p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px #000;
+            border-bottom: 1px solid #c4a86b;
+            padding-bottom: 20px;
+        }
+
+        #clearedMark {
+            color: #00ff99;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ffcc;
+            margin-bottom: 20px;
+        }
+        
+        #clearedAnswer {
+            color: #ffd700;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        #dynamic-content {
+            margin-bottom: 40px; 
+        }
+
+        .choice-button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; 
+            margin-top: 20px;
+            align-items: stretch;
+        }
+        
+        .choice-button {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            margin-top: 0;
+        }
+        
+        #inputArea {
+            margin-top: 30px;
+            padding: 10px;
+            border: 1px solid #c4a86b;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        #textInput {
+            width: 90%;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: none;
+            background: #fff4d9;
+            color: #333;
+        }
+        #textInputBtn {
+            margin-top: 15px;
+        }
+        
+        /* 戻るボタンの固定配置 (親要素を基準に下部に固定) */
+        #quest-detail > button[onclick="returnToQuestList()"] {
+            position: absolute;
+            bottom: 30px; 
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0;
+            z-index: 10;
+        }
+
+        #finalTalkBtn {
+            display: block;
+            margin: 30px auto 30px; 
+            width: auto;
+            min-width: 150px;
+        }
+        
+        /* ポップアップ共通スタイル */
+        #clearWindow, #failWindow, #dialogueWindow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 85%;
+            max-width: 500px;
+            background: rgba(0, 0, 0, 0.92);
+            border: 3px solid #d4a017;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            color: #fff8dc;
+            box-shadow: 0 0 30px rgba(212,160,55,0.25);
+            z-index: 200;
+            box-sizing: border-box;
+        }
+
+        #failWindow {
+            border: 3px solid #ff0000;
+            box-shadow: 0 0 30px rgba(255,0,0,0.25);
+        }
+        #failWindow h3 {
+            color: #ff5555;
+        }
+        #failWindow button {
+            background: linear-gradient(to bottom, #aa0000, #550000);
+            border: 2px solid #ff5555;
+        }
+        
+        #dialogueWindow {
+            border: 3px solid #00aaff;
+            box-shadow: 0 0 30px rgba(0,170,255,0.25);
+        }
+        #dialogueWindow h3 {
+            color: #00aaff;
+            font-size: 1.4rem;
+        }
+        #dialogueWindow p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        #dialogueWindow button {
+            background: linear-gradient(to bottom, #004b7a, #00293e);
+            border: 2px solid #00aaff;
+            width: auto; 
+            margin: 15px auto 0;
+            display: block;
+        }
+        
+        #dialogueBtnContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            gap: 15px;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.65);
+            z-index: 150;
+        }
+
+        @media (max-width: 420px) {
+            h1 { margin-top: 15vh; font-size: 2.2rem; }
+            #quest-list, #quest-detail { margin-top: 10px; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="title-screen">
+        <h1>Birthday Quest 2025</h1>
+        <button onclick="startTutorial()">はじめる</button>
+    </div>
+
+    <div id="tutorial" class="hidden" aria-live="polite">
+        <h2>チュートリアル</h2>
+        <p>今日はそちゃの誕生日！そちゃに特別クエストが届いてるよ！</p>
+        <p>最初のクエストとして、まずはつぽの頭を撫でてみよう！</p>
+    </div>
+
+    <button id="nadesuBtn" class="hidden" onclick="completeTutorial()">撫でた</button>
+
+    <div id="quest-list" class="hidden" aria-hidden="true">
+        <div class="quest-header">
+            <h2>Birthday Quest 2025</h2>
+            <div class="bp-display">BP：<span id="bpValue">0</span></div>
+        </div>
+        <div class="quest-list" id="questContainer"></div>
+
+    </div>
+
+    <div id="quest-detail" class="hidden" aria-hidden="true">
+        <h3 id="detailTitle"></h3>
+        <p id="detailContent"></p>
+        
+        <div id="dynamic-content">
+            <div id="clearedAnswer" class="hidden"></div>
+            <div id="clearedMark" class="hidden">CLEARED</div>
+            
+            <div id="inputArea" class="hidden">
+                <input type="text" id="textInput" placeholder="答えを入力してください">
+                <button id="textInputBtn" class="choice-button" onclick="handleInputAnswer()">答えを確定</button>
+            </div>
+            
+            <div id="timedButtonArea" class="hidden">
+                <p id="timeStatus">16:00まで待機中...</p>
+                <button id="enjoyedBtn" class="choice-button hidden" onclick="completeQuest2()">楽しんだ</button>
+            </div>
+
+            <div id="choiceButtons" class="choice-button-container hidden"></div>
+            
+            <div id="finalTalkBtnPlaceholder"></div>
+        </div>
+        <button onclick="returnToQuestList()">戻る</button>
+    </div>
+
+    <div id="overlay" class="hidden" aria-hidden="true"></div>
+    
+    <div id="clearWindow" class="hidden" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+        <h3 id="clearTitle">クエストクリア！</h3>
+        <p id="clearMessage">BP（Birthday Point） +1</p>
+        <button onclick="closeClearWindow()">閉じる</button>
+    </div>
+
+    <div id="failWindow" class="hidden" role="dialog" aria-modal="true" aria-labelledby="failTitle">
+        <h3 id="failTitle">残念！</h3>
+        <p id="failMessage">もう一度考えてみよう！</p>
+        <button onclick="closeFailureWindow()">もう一度挑戦する</button>
+    </div>
+    
+    <div id="dialogueWindow" class="hidden" role="dialog" aria-modal="true" aria-labelledby="dialogueTitle">
+        <h3 id="dialogueTitle"></h3>
+        <p id="dialogueMessage"></p>
+        <div id="dialogueBtnContainer" class="choice-button-container"> 
+            </div>
+    </div>
+
+
+    <script>
+        // LocalStorageに保存するキー
+        const STORAGE_KEY = 'bdayQuestSaveData_2025';
+        // ⭐︎ 変更点 1: 秘密の認証キーを設定
+        const SECRET_KEY = 'hbd_2025_secret_unt74tAsHoukaI'; // QRコードのURLに入れるキー
+
+        let bp = 0; // BPの初期値
+        const FINAL_QUEST_BP = 5; // 最終クエスト解放に必要なBP
+        let currentQuestId = null;
+        let quest4UnlockInterval = null; // クエスト4のチェックタイマー
+
+        const questData = [
+            // ID: 1 チュートリアル (撫でる)
+            { id: 1, title: "チュートリアル", content: "今日はそちゃの誕生日！そちゃに特別クエストが届いてるよ！最初のクエストとして、まずはつぽの頭を撫でてみよう！", unlocked: true, completed: false, type: 'nadesu' },
+            
+            // ID: 2 時間制限ボタン
+            { id: 2, title: "クエスト 2", content: "ご飯の時間は16:00！それまでの空き時間をつぽと楽しもう！", unlocked: false, completed: false, type: 'timed_button', targetTime: '16:00' },
+            
+            // ID: 3 選択肢
+            { id: 3, title: "クエスト 3", content: "本日のディナー会場に到着！ディナーの内容はどれ？", unlocked: false, completed: false, type: 'choice', choices: ["肉", "さかな", "つぽ"], answer: "肉", clearData: null },
+            
+            // ID: 4 テキスト入力 (時間解放あり)
+            { id: 4, title: "クエスト 4", content: "そちゃが見たがっていたサッカーの試合！しっかりと観戦することはできたかな？勝ったチームの名前を入力してねっ", unlocked: false, completed: false, type: 'text_input', targetTime: '20:40', clearData: null },
+            
+            // ID: 5 選択肢 (クリア後最終ポップアップ連鎖あり)
+            { id: 5, title: "クエスト 5", content: "今日も一日頑張りました！つぽからデザートのご褒美です！デザートはなんだった？", unlocked: false, completed: false, type: 'choice', choices: ["プリン", "ティラミス", "モンブラン"], answer: "モンブラン", clearData: null },
+            
+            // ID: 6 最終クエスト (タイトル変更)
+            { 
+                id: 6, 
+                title: "最終クエスト", 
+                content: "つぽから\"報酬：誕生日プレゼント\"を受け取れます！つぽに話しかけてみよう", 
+                finalContent: "報酬は受け取れたかな？<br><br>これにてBirthdayQuestは終了！よくできました！<br><br>そちゃ、生まれてきてくれてありがとう！<br>ずっとだいすき！", 
+                unlocked: false, 
+                completed: false, 
+                type: 'final' 
+            }
+        ];
+
+        // --- LocalStorage 関連関数 ---
+
+        /**
+         * 現在のゲーム状態 (BPとクエストデータ) をLocalStorageに保存する
+         */
+        function saveGameState() {
+            const gameState = {
+                bp: bp,
+                quests: questData
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+        }
+
+        /**
+         * LocalStorageからゲーム状態を読み込み、アプリを初期化する
+         */
+        function loadGameState() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (!savedData) return;
+
+            try {
+                const gameState = JSON.parse(savedData);
+                
+                // BPを読み込む
+                bp = gameState.bp || 0; 
+
+                // クエストデータを読み込む
+                if (gameState.quests && gameState.quests.length === questData.length) {
+                    gameState.quests.forEach((savedQuest, index) => {
+                        // 既存のデータを上書き（クリア状態とアンロック状態、クリアデータを引き継ぐ）
+                        questData[index].completed = savedQuest.completed;
+                        questData[index].unlocked = savedQuest.unlocked;
+                        questData[index].clearData = savedQuest.clearData || null;
+                    });
+                }
+                
+                // タイトル画面をスキップし、適切な画面に遷移
+                const tutorialCompleted = questData.find(q => q.id === 1).completed;
+                if (tutorialCompleted) {
+                    document.getElementById("title-screen").classList.add("hidden");
+                    showQuestList();
+                }
+
+            } catch (e) {
+                console.error("Error loading game state:", e);
+                // データが破損している場合はリセット
+                localStorage.removeItem(STORAGE_KEY);
+            }
+        }
+        // --- LocalStorage 関連関数 ここまで ---
+
+        // --- Key認証 関連関数 ---
+
+        /**
+         * URLからクエリパラメータを取得する
+         */
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        /**
+         * アプリ起動時に認証チェックを実行する
+         */
+        function checkAuthentication() {
+            const key = getUrlParameter('key');
+
+            if (key !== SECRET_KEY) {
+                // キーが一致しない場合、アプリのコンテンツを非表示にし、メッセージを表示
+                document.body.innerHTML = '<div style="margin-top: 30vh; color: #fff; text-shadow: 2px 2px 5px #000;"><h1>アクセス拒否</h1><p>正しいQRコードからアクセスしてください。</p></div>';
+                return false;
+            }
+            return true;
+        }
+        // --- Key認証 関連関数 ここまで ---
+
+        function updateBPDisplay() {
+            const bpValue = document.getElementById("bpValue");
+            if (bpValue) bpValue.textContent = bp.toString();
+        }
+
+        // ⭐︎ DOMContentLoaded時にロード処理を実行するように修正
+        document.addEventListener("DOMContentLoaded", () => {
+            if (checkAuthentication()) {
+                loadGameState(); // 認証成功時にLocalStorageを読み込む
+                updateBPDisplay();
+            }
+        });
+
+        /* --- チュートリアル関連 --- */
+
+        function startTutorial() {
+            document.getElementById("title-screen").classList.add("hidden");
+            document.getElementById("tutorial").classList.remove("hidden");
+
+            const btn = document.getElementById("nadesuBtn");
+            btn.classList.remove("hidden");
+            setTimeout(() => btn.classList.add("visible"), 5000);
+            
+            questData.find(q => q.id === 1).completed = true; 
+        }
+
+        function completeTutorial() {
+            const btn = document.getElementById("nadesuBtn");
+            btn.classList.remove("visible");
+            btn.classList.add("hidden");
+
+            bp += 1;
+            updateBPDisplay();
+            questData.find(q => q.id === 2).unlocked = true; 
+            
+            saveGameState();
+
+            showClearWindow('チュートリアルクリア！', 'BP（Birthday Point） +1');
+        }
+        
+        /* --- クエスト2/4 (時間制御) 共通ロジック --- */
+
+        /**
+         * 時間チェックを実行し、目標時刻に達したらクエストを解放またはボタンを表示する
+         * @param {number} questId - 対象クエストのID
+         */
+        function checkTimeAndUnlockQuest(questId) {
+            const quest = questData.find(q => q.id === questId);
+            if (!quest) return;
+
+            const [targetHour, targetMinute] = quest.targetTime.split(':').map(Number);
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            
+            const isTimeReached = currentHour > targetHour || (currentHour === targetHour && currentMinute >= targetMinute);
+
+            if (questId === 4) {
+                // クエスト4の解放ロジック (クエスト一覧用)
+                if (isTimeReached && !quest.unlocked) {
+                    quest.unlocked = true;
+                    if (quest4UnlockInterval) clearInterval(quest4UnlockInterval);
+                    
+                    saveGameState();
+                    // クエスト一覧を更新して、ロック解除を反映
+                    showQuestList();
+                } else if (!isTimeReached && !quest.unlocked) {
+                    // 1分ごとにチェックを続行
+                    quest4UnlockInterval = setTimeout(() => {
+                        // クエスト一覧が表示されている場合のみ、再チェック
+                        if (document.getElementById('quest-list').classList.contains('hidden') === false) {
+                            checkTimeAndUnlockQuest(questId);
+                        } else {
+                             clearInterval(quest4UnlockInterval);
+                        }
+                    }, 60000);
+                }
+            } else if (questId === 2) {
+                // クエスト2のボタン表示ロジック (クエスト詳細用)
+                const timeStatus = document.getElementById('timeStatus');
+                const enjoyedBtn = document.getElementById('enjoyedBtn');
+                
+                if (isTimeReached) {
+                    timeStatus.textContent = "目標時間達成！";
+                    enjoyedBtn.classList.remove('hidden');
+                    clearInterval(window.quest2Interval); 
+                } else {
+                    timeStatus.textContent = `${quest.targetTime}になるまで待機中...`;
+                    enjoyedBtn.classList.add('hidden');
+                    
+                    window.quest2Interval = setTimeout(() => {
+                        if (document.getElementById('quest-detail').classList.contains('hidden') === false && currentQuestId === 2) {
+                            checkTimeAndUnlockQuest(questId);
+                        } else {
+                            clearInterval(window.quest2Interval);
+                        }
+                    }, 60000); 
+                }
+            }
+        }
+
+
+        function completeQuest2() {
+            clearInterval(window.quest2Interval);
+            const quest = questData.find(q => q.id === 2);
+            if (!quest || quest.completed) return;
+            
+            quest.completed = true;
+            bp += 1;
+            updateBPDisplay();
+            questData.find(q => q.id === 3).unlocked = true;
+
+            saveGameState();
+            showClearWindow(`クエスト ${quest.id} クリア！`, 'BP（Birthday Point） +1');
+        }
+
+        /* --- クエスト3/5 (選択肢) 関連 --- */
+
+        function handleChoice(choice) {
+            if (currentQuestId === null) return;
+
+            const quest = questData.find(q => q.id === currentQuestId);
+            if (!quest || quest.completed || quest.type !== 'choice') return;
+
+            if (choice === quest.answer) {
+                quest.completed = true;
+                bp += 1;
+                updateBPDisplay();
+                
+                quest.clearData = choice;
+                
+
+                const nextQuestId = quest.id === 5 ? 6 : null;
+                if (nextQuestId && nextQuestId !== 6) {
+                    questData.find(q => q.id === nextQuestId).unlocked = true;
+                }
+
+                saveGameState();
+                
+                showClearWindow(`クエスト ${quest.id} クリア！`, 'BP（Birthday Point） +1');
+
+            } else {
+                showFailureWindow(`クエスト ${quest.id} 失敗...`, 'もう一度考えてみよう！');
+            }
+        }
+        
+        /* --- クエスト4 (テキスト入力) 関連 --- */
+        
+        function handleInputAnswer() {
+            const inputElement = document.getElementById('textInput');
+            const answer = inputElement.value.trim();
+            const quest = questData.find(q => q.id === 4);
+            
+            if (answer.length === 0) {
+                showFailureWindow('入力エラー', '入力してね');
+                return;
+            }
+            
+            quest.completed = true;
+            quest.clearData = answer;
+            bp += 1;
+            updateBPDisplay();
+            
+            questData.find(q => q.id === 5).unlocked = true;
+            
+            saveGameState();
+            showClearWindow(`クエスト ${quest.id} クリア！`, 'BP（Birthday Point） +1');
+        }
+        
+        /* --- 最終クエスト (ID 6) 関連 --- */
+
+        function showFinalQuestConfirmPopup() {
+            const finalQuest = questData.find(q => q.id === 6);
+            if (finalQuest.completed) {
+                showQuestDetail(6); // 完了済みの場合は直接詳細へ
+                return;
+            }
+
+            document.getElementById("overlay").classList.remove("hidden");
+            
+            // dialogueWindowをBP確認用としてカスタマイズ
+            document.getElementById("dialogueTitle").innerHTML = '最終クエスト解放';
+            document.getElementById("dialogueMessage").innerHTML = `BPポイントで解放することができます！<br>解放しますか？<br>必要BP：${FINAL_QUEST_BP} / 現在BP：${bp}`;
+            
+            const container = document.getElementById("dialogueBtnContainer");
+            // BP残高に関わらず、ボタンは「はい」「いいえ」を表示
+            container.innerHTML = `
+                <button id="confirmYes" onclick="handleFinalQuestConfirmation(true)">はい</button>
+                <button id="confirmNo" onclick="handleFinalQuestConfirmation(false)">いいえ</button>
+            `;
+            
+            document.getElementById("dialogueWindow").classList.remove("hidden");
+            document.getElementById("clearWindow").classList.add("hidden");
+            document.getElementById("failWindow").classList.add("hidden");
+        }
+
+        function handleFinalQuestConfirmation(isConfirmed) {
+            document.getElementById("overlay").classList.add("hidden");
+            document.getElementById("dialogueWindow").classList.add("hidden");
+            
+            if (!isConfirmed) {
+                // いいえの場合: クエスト一覧に戻る
+                showQuestList();
+                return;
+            }
+            
+            // はいの場合: ここでBPチェック
+            if (bp >= FINAL_QUEST_BP) {
+                // BP消費と解放
+                bp -= FINAL_QUEST_BP;
+                updateBPDisplay();
+                
+                // 解放フラグを立てる (BP消費成功時のみ)
+                questData.find(q => q.id === 6).unlocked = true;
+                
+                saveGameState();
+                // クエスト詳細画面に遷移
+                showQuestDetail(6);
+            } else {
+                // BPが足りない場合
+                showFailureWindow('BPが足りません', `必要なBP (${FINAL_QUEST_BP}) が不足しています。他のクエストをクリアしよう！`);
+                showQuestList();
+            }
+        }
+        
+        function completeFinalQuest(id) {
+            const quest = questData.find(q => q.id === id);
+            if (!quest) return;
+            
+            document.getElementById("detailContent").innerHTML = quest.finalContent;
+            
+            document.getElementById("clearedMark").classList.remove("hidden");
+            
+            const finalBtn = document.getElementById('finalTalkBtn');
+            if (finalBtn) finalBtn.remove();
+            
+            quest.completed = true;
+            saveGameState();
+        }
+
+        /* --- ポップアップ処理 (汎用) --- */
+
+        function showClearWindow(title, message) {
+            document.getElementById("clearTitle").textContent = title;
+            document.getElementById("clearMessage").textContent = message;
+            document.getElementById("overlay").classList.remove("hidden");
+            document.getElementById("clearWindow").classList.remove("hidden");
+            document.getElementById("failWindow").classList.add("hidden");
+            document.getElementById("dialogueWindow").classList.add("hidden");
+        }
+
+        function closeClearWindow() {
+            document.getElementById("overlay").classList.add("hidden");
+            document.getElementById("clearWindow").classList.add("hidden");
+            
+            // クエスト4クリア後の連鎖処理
+            if (currentQuestId === 4 && questData.find(q => q.id === 4).completed) {
+                currentQuestId = null; 
+                showDialoguePopup(
+                    '',
+                    'つぽが話したいことがあるみたい。<br>つぽに話しかけてみよう！',
+                    '話しかけた',
+                    'quest_list', // アクション: クエスト一覧へ
+                    true // 5秒遅延あり
+                );
+                return;
+            }
+            
+            // クエスト5クリア後の連鎖処理
+            if (currentQuestId === 5 && questData.find(q => q.id === 5).completed) {
+                currentQuestId = null; 
+                showDialoguePopup(
+                    'BPポイント獲得！',
+                    'BPポイントがたまりました！最終クエストが解放できます。',
+                    '閉じる',
+                    'quest_list',
+                    false // 5秒遅延なし
+                );
+                return;
+            }
+            
+            showQuestList();
+        }
+
+        function showFailureWindow(title, message) {
+            document.getElementById("failTitle").textContent = title;
+            document.getElementById("failMessage").textContent = message;
+            document.getElementById("overlay").classList.remove("hidden");
+            document.getElementById("failWindow").classList.remove("hidden");
+            document.getElementById("clearWindow").classList.add("hidden");
+            document.getElementById("dialogueWindow").classList.add("hidden");
+        }
+
+        function closeFailureWindow() {
+            document.getElementById("overlay").classList.add("hidden");
+            document.getElementById("failWindow").classList.add("hidden");
+        }
+        
+        // ポップアップ (遅延ボタンあり/なし、アクション設定)
+        function showDialoguePopup(title, message, buttonText, action, delay = true) {
+            const dialogueTitle = document.getElementById("dialogueTitle");
+            const dialogueMessage = document.getElementById("dialogueMessage");
+            const container = document.getElementById("dialogueBtnContainer");
+            
+            dialogueTitle.innerHTML = title;
+            dialogueMessage.innerHTML = message;
+            
+            // ボタン要素を生成
+            const dialogueBtn = document.createElement("button");
+            dialogueBtn.id = "dialogueBtn";
+            dialogueBtn.textContent = buttonText;
+            dialogueBtn.onclick = () => closeDialoguePopup(action);
+            // ⭐︎ 修正: スタイル属性を直接操作して、初期状態を強制的に非表示にする
+            dialogueBtn.style.visibility = 'hidden'; 
+
+            // 既存のボタンをクリアし、新しいボタンを挿入
+            container.innerHTML = '';
+            container.appendChild(dialogueBtn);
+            
+            document.getElementById("overlay").classList.remove("hidden");
+            document.getElementById("dialogueWindow").classList.remove("hidden");
+
+            // ポップアップ表示後に遅延
+            if (delay) {
+                setTimeout(() => {
+                    if (document.getElementById("dialogueWindow").classList.contains("hidden") === false) {
+                        dialogueBtn.style.visibility = 'visible'; 
+                    }
+                }, 5000);
+            } else {
+                // 遅延なしの場合、即座に表示
+                dialogueBtn.style.visibility = 'visible';
+            }
+        }
+
+        function closeDialoguePopup(action) {
+            document.getElementById("overlay").classList.add("hidden");
+            document.getElementById("dialogueWindow").classList.add("hidden");
+            
+            if (action === 'quest_list') {
+                showQuestList();
+            } else if (action === 'final_quest') {
+                showQuestDetail(6);
+            }
+        }
+        
+        /* --- 画面遷移/表示 --- */
+
+        function showQuestList() {
+            // クエスト4の解放状態をチェックし、必要ならタイマーを開始
+            const quest4 = questData.find(q => q.id === 4);
+            if (quest4 && quest4.unlocked === false) {
+                 checkTimeAndUnlockQuest(4);
+            }
+
+            document.getElementById("tutorial").classList.add("hidden");
+            document.getElementById("quest-detail").classList.add("hidden");
+            const list = document.getElementById("questContainer");
+            list.innerHTML = "";
+
+            currentQuestId = null;
+
+            questData.forEach(q => {
+                const div = document.createElement("div");
+                div.classList.add("quest");
+                
+                // 最終クエストの表示ロジック
+                if (q.id === 6) {
+                    if (q.unlocked || q.completed) {
+                         div.classList.add("unlocked");
+                         div.textContent = q.completed ? `${q.title}（クリア）` : q.title;
+                         div.onclick = () => showQuestDetail(q.id);
+                    } else {
+                         div.classList.add("locked"); 
+                         div.textContent = `${q.title}`;
+                         div.onclick = () => showFinalQuestConfirmPopup();
+                    }
+                }
+                // クエスト4の表示ロジック
+                else if (q.id === 4 && q.unlocked === false) {
+                     const [targetHour, targetMinute] = q.targetTime.split(':').map(Number);
+                     const now = new Date();
+                     const isTimeReached = now.getHours() > targetHour || (now.getHours() === targetHour && now.getMinutes() >= targetMinute);
+                     
+                     if (isTimeReached) {
+                         // 時間が達しているがまだフラグが立っていない場合 (稀)
+                         q.unlocked = true;
+                         div.classList.add("unlocked");
+                         div.textContent = q.title;
+                         div.onclick = () => showQuestDetail(q.id);
+                     } else {
+                         // 時間が達していない場合
+                         div.classList.add("locked"); 
+                         div.textContent = `${q.title}（${q.targetTime}に解放）`; // ⭐︎ タイトルを更新
+                     }
+                }
+                else if (q.unlocked) {
+                    div.classList.add("unlocked");
+                    div.textContent = q.completed ? `${q.title}（クリア）` : q.title;
+                    div.onclick = () => showQuestDetail(q.id);
+                } else {
+                    div.classList.add("locked");
+                    div.textContent = `${q.title}（未開放）`;
+                }
+                list.appendChild(div);
+            });
+
+            document.getElementById("quest-list").classList.remove("hidden");
+        }
+
+        function showQuestDetail(id) {
+            const quest = questData.find(q => q.id === id);
+            if (!quest) return;
+            
+            // 最終クエスト未解放時: 確認ポップアップを表示
+            if (id === 6 && !quest.unlocked) {
+                showFinalQuestConfirmPopup();
+                return;
+            }
+
+            currentQuestId = id;
+
+            // 各種エリアを初期状態に戻す (hidden)
+            document.getElementById("quest-list").classList.add("hidden");
+            document.getElementById("quest-detail").classList.remove("hidden");
+            document.getElementById("detailTitle").textContent = quest.title;
+            document.getElementById("detailContent").innerHTML = (quest.type === 'final' && quest.completed) ? quest.finalContent : quest.content;
+            
+            
+            const clearedMark = document.getElementById("clearedMark");
+            const choiceButtonsContainer = document.getElementById("choiceButtons");
+            const inputArea = document.getElementById("inputArea");
+            const timedButtonArea = document.getElementById("timedButtonArea");
+            const clearedAnswer = document.getElementById("clearedAnswer");
+            const finalTalkBtnPlaceholder = document.getElementById("finalTalkBtnPlaceholder");
+            const returnBtn = document.getElementById("quest-detail").querySelector('button[onclick="returnToQuestList()"]');
+            
+            const finalBtn = document.getElementById('finalTalkBtn');
+            if (finalBtn) finalBtn.remove();
+            
+            // クエストタイプごとのUI表示リセット
+            choiceButtonsContainer.innerHTML = '';
+            choiceButtonsContainer.classList.add("hidden");
+            inputArea.classList.add("hidden");
+            timedButtonArea.classList.add("hidden");
+            clearedAnswer.classList.add("hidden");
+            finalTalkBtnPlaceholder.classList.add("hidden"); 
+            
+            // クリア済みの場合
+            if (quest.completed) {
+                clearedMark.classList.remove("hidden");
+                
+                if ((quest.type === 'text_input' || quest.type === 'choice') && quest.clearData) {
+                    clearedAnswer.textContent = `答え: ${quest.clearData}`;
+                    clearedAnswer.classList.remove("hidden");
+                }
+
+            } else {
+                clearedMark.classList.add("hidden");
+                
+                // クエストタイプに応じたUIを表示
+                if (quest.type === 'choice' && quest.choices) {
+                    choiceButtonsContainer.classList.remove("hidden");
+                    quest.choices.forEach(choice => {
+                        const button = document.createElement("button");
+                        button.classList.add("choice-button");
+                        button.textContent = choice;
+                        button.onclick = () => handleChoice(choice);
+                        choiceButtonsContainer.appendChild(button);
+                    });
+                } else if (quest.type === 'timed_button') {
+                    // クエスト2: 要素を表示し、時間チェックを実行
+                    timedButtonArea.classList.remove("hidden");
+                    const targetTime = quest.targetTime;
+                    checkTimeAndUnlockQuest(2); // クエスト2は詳細画面で実行
+                } else if (quest.type === 'text_input') {
+                    // クエスト4
+                    inputArea.classList.remove("hidden");
+                } else if (quest.type === 'final' && quest.unlocked) {
+                    // 最終クエスト (ID 6) - 未完了状態 (解放済み)
+                    const finalBtn = document.createElement("button");
+                    finalBtn.textContent = '話しかけた';
+                    finalBtn.id = 'finalTalkBtn';
+                    finalBtn.style.visibility = 'hidden'; 
+                    finalBtn.onclick = () => completeFinalQuest(quest.id);
+                    
+                    finalTalkBtnPlaceholder.appendChild(finalBtn);
+                    finalTalkBtnPlaceholder.classList.remove("hidden");
+                    
+                    setTimeout(() => {
+                        if (currentQuestId === 6) { 
+                            finalBtn.style.visibility = 'visible';
+                        }
+                    }, 5000);
+                }
+            }
+        }
+
+        function returnToQuestList() {
+            document.getElementById("quest-detail").classList.add("hidden");
+            showQuestList();
+        }
+    </script>
+</body>
+</html>
